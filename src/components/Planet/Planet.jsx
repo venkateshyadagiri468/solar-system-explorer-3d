@@ -267,7 +267,8 @@ export const Planet = ({ planet }) => {
     setHoveredPlanet,
     simulationSpeed,
     isPaused,
-    showLabels
+    showLabels,
+    currentDate
   } = useSimulation();
 
   const planetRef = useRef();
@@ -292,27 +293,30 @@ export const Planet = ({ planet }) => {
   const rotationSpeedVal = planet.rotationSpeed || 0.01;
 
   useFrame((state, delta) => {
-    // 1. Orbital motion calculation
-    if (orbitRadiusVal > 0 && !isPaused && simulationSpeed > 0) {
-      orbitAngle.current += delta * orbitSpeedVal * simulationSpeed * 0.15; // Scaled base speed
+    let x = 0;
+    let z = 0;
+
+    if (orbitRadiusVal > 0) {
+      // Derive the orbital angle directly from the global currentDate (divided to adjust orbit speeds to eye-pleasing rates)
+      const timeSec = currentDate.getTime() / 15000;
+      const angle = timeSec * orbitSpeedVal + (planet.id.charCodeAt(0) * 3);
+      x = Math.cos(angle) * orbitRadiusVal;
+      z = Math.sin(angle) * orbitRadiusVal;
     }
 
-    const x = Math.cos(orbitAngle.current) * orbitRadiusVal;
-    const z = Math.sin(orbitAngle.current) * orbitRadiusVal;
-
     if (planetRef.current) {
-      // Position the planet in its orbital coordinate
       planetRef.current.position.set(x, 0, z);
 
-      // Self rotation on axis
-      const speedMultiplier = isPaused ? 1 : Math.max(1, simulationSpeed * 0.1);
-      planetRef.current.rotation.y += delta * rotationSpeedVal * speedMultiplier;
+      // Rotational angle is also derived from the master clock
+      const timeSecRot = currentDate.getTime() / 2000;
+      planetRef.current.rotation.y = timeSecRot * rotationSpeedVal;
     }
 
     // Spin Earth cloud layer separately
     if (cloudsRef.current) {
-      cloudsRef.current.rotation.y += delta * 0.003 * (isPaused ? 1 : Math.max(1, simulationSpeed * 0.1));
-      cloudsRef.current.rotation.x += delta * 0.001;
+      const timeSecCloud = currentDate.getTime() / 1500;
+      cloudsRef.current.rotation.y = timeSecCloud * 0.05;
+      cloudsRef.current.rotation.x = timeSecCloud * 0.01;
     }
   });
 
