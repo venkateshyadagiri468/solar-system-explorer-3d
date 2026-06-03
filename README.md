@@ -2,6 +2,8 @@
 
 A premium, interactive 3D web application mapping the celestial orbits and physical telemetry profiles of our solar neighborhood. Designed with a NASA and SpaceX control-room aesthetic, **COSMIC** provides real-time physics-scaled orbital simulations, comparison analytics, and space academy boarding exams.
 
+🚀 **[Live Simulation Portal](https://solar-system-explorer-3d-lr3iy4phz.vercel.app/)**
+
 ---
 
 ## Key Features
