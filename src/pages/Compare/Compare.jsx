@@ -4,7 +4,7 @@ import { OrbitControls, Stars } from "@react-three/drei";
 import * as THREE from "three";
 import { planetsData } from "../../data/planets";
 import { Navbar } from "../../components/Navbar/Navbar";
-import { Scale, Compass, BarChart2, Globe, Wind, Shield } from "lucide-react";
+import { Scale, Compass, BarChart2, Globe, Wind, Shield, Landmark } from "lucide-react";
 
 // --- PROCEDURAL TEXTURE GENERATORS (Deduplicated for isolated compare view) ---
 const generatePlanetTexture = (id, colorHex) => {
@@ -344,7 +344,7 @@ export const Compare = () => {
           </div>
           
           <div className="flex-1 z-10 relative">
-            <Canvas camera={{ position: [0, 1.5, 6], fof: 45 }}>
+            <Canvas camera={{ position: [0, 1.5, 6], fov: 45 }}>
               <ambientLight intensity={0.4} />
               <pointLight position={[5, 5, 5]} intensity={40} color="#ffffff" />
               <Suspense fallback={null}>

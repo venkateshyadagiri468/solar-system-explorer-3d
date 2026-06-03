@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from "react";
+import { Link } from "react-router-dom";
 import { useSimulation } from "../../context/SimulationContext";
 import { Navbar } from "../../components/Navbar/Navbar";
 import { Award, RefreshCw, CheckCircle2, XCircle, AwardIcon, ChevronRight } from "lucide-react";
